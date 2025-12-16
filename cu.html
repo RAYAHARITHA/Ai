@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Cultivation Tips</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f4f4f4;
+            line-height: 1.6;
+        }
+        .header {
+            background-image: url('/api/placeholder/1920/500');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+        }
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .header p {
+            font-size: 1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .tip-section {
+            display: flex;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .tip-icon {
+            width: 300px;
+            background-color: #8BC34A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .tip-icon img {
+            max-width: 200px;
+            max-height: 200px;
+        }
+        .tip-content {
+            flex-grow: 1;
+            padding: 30px;
+        }
+        .tip-content h2 {
+            color: #2E7D32;
+            margin-bottom: 15px;
+        }
+        .resources-section {
+            display: flex;
+            margin-top: 20px;
+        }
+        .what-youll-learn, .resources {
+            flex: 1;
+        }
+        .what-youll-learn h3, .resources h3 {
+            color: #2E7D32;
+            margin-bottom: 15px;
+        }
+        .resources ul {
+            list-style-type: none;
+        }
+        .resources ul li {
+            margin-bottom: 10px;
+            color: #388E3C;
+        }
+        .resources ul li::before {
+            content: '✓';
+            color: #2E7D32;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1>Crop Tips</h1>
+            <p>Learn about tips about crop cultivation. Know about how, when, where and all of the crop which culture. Provide the information includes Scientific Name, Agro Climate, Soil, Land Preparation, Sowing and Planting Season, Plant Spacing Method and Seed Rate, Crop Estimate, Manures and Fertilizers, Irrigation</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <section class="tip-section">
+            <div class="tip-icon">
+                <img src="/api/placeholder/200/200" alt="Fruit Tree Care Tips Icon">
+            </div>
+            <div class="tip-content">
+                <h2>Fruit Tree Care Tips</h2>
+                <p>This knowledge of fruit tree care will help you understand the variety of ways you can grow your own fruit trees. You will learn how to prune, pollinate and fertilize your trees along with basic fruit tree designs.</p>
+                <div class="resources-section">
+                    <div class="what-youll-learn">
+                        <h3>WHAT YOU'LL LEARN</h3>
+                        <p>We are confident that if you follow the methods and tips discussed here, your new orchard will get off to a great start!</p>
+                    </div>
+                    <div class="resources">
+                        <h3>8 RESOURCES</h3>
+                        <ul>
+                            <li>4 Problems In Cherry Planting</li>
+                            <li>How To Protect Raspberries From Birds</li>
+                            <li>How To Care For Kiwifruit Plants</li>
+                            <li>8 Tips Of Cherry Growing</li>
+                            <li>How To Keep Bats Away From Fruits</li>
+                            <li>How To Treat Apple Tree Diseases</li>
+                            <li>How To Treat 9 Grape Diseases</li>
+                            <li>How To Grow Citrus Fruit</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

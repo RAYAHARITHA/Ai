@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Cultivation Tips</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #3f7424;
+            line-height: 1.6;
+        }
+        .header {
+            background-image: url('/api/placeholder/1920/500');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            color: rgba(255, 255, 255, 0.875);
+            text-align: center;
+            padding: 100px 20px;
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .header p {
+            font-size: 1rem;
+        }
+        .header-star {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .header-star::before,
+        .header-star::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background-color: white;
+            margin: 0 15px;
+        }
+        .header-star span {
+            color: orange;
+            font-size: 24px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .tip-section {
+            display: flex;
+            margin-bottom: 20px;
+            background-color: white;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .tip-icon {
+            width: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .tip-icon img {
+            max-width: 100%;
+            max-height: 150px;
+        }
+        .tip-content {
+            flex-grow: 1;
+            padding: 20px;
+        }
+        .tip-section:nth-child(1) .tip-icon { background-color: #b8a187; }
+        .tip-section:nth-child(2) .tip-icon { background-color: #f1b34e; }
+        .tip-section:nth-child(3) .tip-icon { background-color: #a8d38b; }
+        .tip-section:nth-child(4) .tip-icon { background-color: #d2b48c; }
+        
+        .resources-list {
+            margin-top: 10px;
+        }
+        .resources-list h3 {
+            margin-bottom: 10px;
+            color: #2E7D32;
+        }
+        .resources-list ul {
+            list-style-type: disc;
+            padding-left: 30px;
+            color: #388E3C;
+        }
+        @media (max-width: 768px) {
+            .tip-section {
+                flex-direction: column;
+            }
+            .tip-icon {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1>Cultivation Tips</h1>
+            <div class="header-star">
+                <span>★</span>
+            </div>
+            <p>Learn about tips about crop cultivation. Know about how, when, where and all of the crop which culture. Provide the information includes Scientific Name, Agro Climate, Soil, Land Preparation, Sowing and Planting Season, Plant Spacing Method and Seed Rate, Crop Estimate, Manures and Fertilizers, Irrigation</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <section class="tip-section">
+            <div class="tip-icon">
+                <img src="https://cdn-icons-png.flaticon.com/512/2194/2194889.png" alt="Fruit Tree Care Tips Icon">
+            </div>
+            <div class="tip-content">
+                <h2>Fruit Tree Care Tips</h2>
+                <p>Learn essential techniques for maintaining healthy fruit trees. Understand pruning, fertilization, disease prevention, and optimal growing conditions for various fruit tree varieties.</p>
+                <div class="resources-list">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li>How to Prune Fruit Trees</li>
+                        <li>Fruit Tree Diseases Prevention</li>
+                        <li>Best Fertilization Techniques</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="tip-section">
+            <div class="tip-icon">
+                <img src="https://cdn-icons-png.freepik.com/512/6265/6265882.png" alt="Vegetable Care Tips Icon">
+            </div>
+            <div class="tip-content">
+                <h2>Vegetable Care Tips</h2>
+                <p>Discover comprehensive guidance for growing and maintaining a thriving vegetable garden. Learn about soil preparation, watering, pest control, and harvesting techniques.</p>
+                <div class="resources-list">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li>Vegetable Planting Guide</li>
+                        <li>Pest Management Strategies</li>
+                        <li>Organic Fertilization Methods</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="tip-section">
+            <div class="tip-icon">
+                <img src="https://cdn-icons-png.flaticon.com/512/3200/3200079.png" alt="Flower Care Tips Icon">
+            </div>
+            <div class="tip-content">
+                <h2>Flower Care Tips</h2>
+                <p>Master the art of flower cultivation with expert advice on planting, nurturing, and maintaining beautiful blooms. Learn about different species, soil requirements, and seasonal care.</p>
+                <div class="resources-list">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li>Flower Planting Techniques</li>
+                        <li>Seasonal Flower Care</li>
+                        <li>Soil and Fertilization Tips</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="tip-section">
+            <div class="tip-icon">
+                <img src="https://play-lh.googleusercontent.com/OkqPDsLcLka6xMmQl73HWMoPabtS3ObYBorhpFbcMKEn5cM9wJxhkjZujf37c0i8onw=w600-h300-pc0xffffff-pd" alt="Orchard Management Icon">
+            </div>
+            <div class="tip-content">
+                <h2>Orchard Management</h2>
+                <p>Comprehensive strategies for managing and maintaining orchards. Learn about landscape design, crop rotation, irrigation systems, and sustainable farming practices.</p>
+                <div class="resources-list">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li>Orchard Layout Planning</li>
+                        <li>Irrigation Techniques</li>
+                        <li>Sustainable Farming Practices</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

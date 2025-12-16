@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesticide Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f0f0f0;
+        }
+        .header {
+            background-color: #66cc33;
+            padding: 15px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .search-bar {
+            display: flex;
+            background: white;
+            border-radius: 20px;
+            padding: 5px 10px;
+            align-items: center;
+            width: 70%;
+        }
+        .search-bar input {
+            border: none;
+            outline: none;
+            width: 100%;
+            padding: 5px;
+        }
+        .search-bar i {
+            color: grey;
+        }
+        .cart-icons {
+            display: flex;
+            gap: 15px;
+            color: white;
+            font-size: 20px;
+        }
+        .container {
+            padding: 20px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .product-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+        .product-details {
+            flex: 1;
+        }
+        .product-name {
+            font-weight: bold;
+        }
+        .product-price {
+            color: green;
+            font-weight: bold;
+        }
+        .rating {
+            color: orange;
+        }
+        .add-cart {
+            background: #66cc33;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .pagination button {
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            background: green;
+            color: white;
+            border: black;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <i class="fa fa-bars"></i>
+        <div class="search-bar">
+            <i class="fa fa-search"></i>
+            <input type="text" placeholder="Search pes...">
+        </div>
+        <div class="cart-icons">
+            <i class="fa fa-shopping-cart"></i>
+            <i class="fa fa-user"></i>
+        </div>
+    </div>
+    <div class="container">
+        <div class="product-card">
+            <img src="https://5.imimg.com/data5/EW/DO/MY-24259050/paddy-pesticide-1000x1000.jpg">
+            <div class="product-details">
+                <div class="product-name">Shine (Organic Pesticide)</div>
+                <div class="product-category">Bio-fertilizer</div>
+                <div class="product-price">Rs. 378</div>
+                <div class="rating">⭐ 4.25</div>
+            </div>
+            <button class="add-cart">Add to Cart</button>
+        </div>
+        <div class="product-card">
+            <img src="https://agriculturepost.com/wp-content/uploads/2019/05/Dhanuka-Agritech-launches-new-pesticides-for-paddy-cotton-chilli.jpg">
+            <div class="product-details">
+                <div class="product-name">Chempa</div>
+                <div class="product-category">Bio fertilizer</div>
+                <div class="product-price">Rs.250</div>
+                <div class="rating">⭐ 4.76</div>
+            </div>
+            <button class="add-cart">Add to Cart</button>
+        </div>
+        <div class="product-card">
+            <img src="https://5.imimg.com/data5/VQ/WO/MY-5204516/paddy-insecticide-500x500.jpg">
+            <div class="product-details">
+                <div class="product-name">Progard</div>
+                <div class="product-category">Bio Fertilizer</div>
+                <div class="product-price">Rs. 350</div>
+                <div class="rating">⭐ 4.1</div>
+            </div>
+            <button class="add-cart">Add to Cart</button>
+        </div>
+        <div class="product-card">
+            <img src="https://5.imimg.com/data5/YA/UC/MY-49770746/ankur-peddy-dph-bio-insecticide-500x500.jpg">
+            <div class="product-details">
+                <div class="product-name">Ankur</div>
+                <div class="product-category"><span style="background: lightgrey; padding: 2px 5px; border-radius: 5px;">Bio Fertilizer</span></div>
+                <div class="product-price">Rs.300</div>
+                <div class="rating">⭐ 4.6</div>
+            </div>
+            <button class="add-cart">Add to Cart</button>
+        </div>
+        <div class="product-card">
+            <img src="https://images.jimtrade.com/resize_image.aspx?MaxSize=230&filen=117/116411.jpg">
+            <div class="product-details">
+                <div class="product-name">Kritap</div>
+                <div class="product-category">Bio Fertilizer</div>
+                <div class="product-price">Rs.259</div>
+                <div class="rating">⭐ 4.5</div>
+            </div>
+            <button class="add-cart">Add to Cart</button>
+        </div>
+         <div id="product-list"></div>
+    <div class="pagination">
+        <button id="next-btn">Next →</button>
+    </div>
+    <script>
+        let currentPage = 1; // Start from store.html (page 1)
+    
+        document.getElementById("next-btn").addEventListener("click", function() {
+            currentPage++; // Increment page number
+            window.location.href = `storepage${currentPage}.html`; // Navigate to the next page
+        });
+    
+        // Function to get the current page from URL
+        function getCurrentPage() {
+            const currentFile = window.location.pathname.split("/").pop(); // Get current file name
+            const match = currentFile.match(/\d+/); // Extract the page number
+            return match ? parseInt(match[0]) : 1; // Default to 1 if no number found
+        }
+    
+        // Update current page when the document loads
+        document.addEventListener("DOMContentLoaded", function() {
+            currentPage = getCurrentPage();
+            document.getElementById("next-btn").innerText = `Next → (Page ${currentPage + 1})`;
+        });
+    </script>
+       
+             
+    </div>
+</body>
+</html>

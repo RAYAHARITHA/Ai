@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeafDoc</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            color: #2c2c2c;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .chat-container {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+            background: #f8f9fa;
+        }
+        .sidebar {
+            background: #343a40;
+            color: white;
+            padding: 15px;
+            width: 25%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        .new-chat {
+            width: 90%;
+            padding: 10px;
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .chatbox {
+            flex: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.5em;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+        #chat-log {
+            width: 80%;
+            height: 400px;
+            overflow-y: auto;
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 2px solid #28a745;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .input-container {
+            display: flex;
+            align-items: center;
+            width: 80%;
+            justify-content: center;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #28a745;
+            border-radius: 5px;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        .upload-button {
+            font-size: 24px;
+            color: #28a745;
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button.send {
+            padding: 12px;
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .footer {
+            text-align: left;
+            padding: 5px;
+            font-size: 0.8em;
+            background: #343a40;
+            color: white;
+            width: 100%;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="sidebar">
+            <button class="new-chat">New Chat</button>
+            <div style="text-align: center; padding: 10px; font-size: 0.9em; background: #222; color: white; width: 100%;">
+                Made by Raya Haritha, C S Revathi and M Rackshana
+            </div>
+        </div>
+        <div class="chatbox">
+            <h1>LeafDoc</h1>
+            <div id="chat-log"></div>
+            <div class="input-container">
+                <button class="upload-button" onclick="document.getElementById('image-upload').click()">+</button>
+                <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                <input type="text" id="user-input" placeholder="Ask a question...">
+                <button class="send" onclick="sendMessage()">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelector(".new-chat").addEventListener("click", function () {
+            document.getElementById("chat-log").innerHTML = ""; // Clears the chat
+        });
+        
+        function addMessageToChat(sender, message) {
+            const chatLog = document.getElementById("chat-log");
+            const messageDiv = document.createElement("div");
+            messageDiv.style.textAlign = sender === "user" ? "right" : "left";
+            messageDiv.style.margin = "5px";
+            messageDiv.style.padding = "10px";
+            messageDiv.style.borderRadius = "5px";
+            messageDiv.style.background = sender === "user" ? "#d4edda" : "#cce5ff";
+            messageDiv.textContent = message;
+            chatLog.appendChild(messageDiv);
+            chatLog.scrollTop = chatLog.scrollHeight;
+        }
+
+        function sendMessage() {
+            const userInput = document.getElementById("user-input");
+            const userMessage = userInput.value.trim();
+            if (!userMessage) return;
+
+            addMessageToChat("user", userMessage);
+            userInput.value = ""; // Clear input field
+
+            fetch("http://127.0.0.1:5000/chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: userMessage })
+            })
+            .then(response => response.json())
+            .then(data => addMessageToChat("bot", data.reply)) // Fix: Changed from `data.response` to `data.reply`
+            .catch(error => console.error("Error connecting to server:", error));
+        }
+
+        document.getElementById("user-input").addEventListener("keypress", (event) => {
+            if (event.key === "Enter") sendMessage();
+        });
+       
+          
+    </script>
+</body>
+</html>

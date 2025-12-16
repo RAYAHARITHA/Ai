@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment & Delivery Tracking</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #4CAF50;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            text-align: center;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+        .button:hover {
+            background: #45a049;
+        }
+        .tracking {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            background: #e8f5e9;
+        }
+        .tracking p {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Pay for Your Pesticide Order</h2>
+        <form>
+            <div class="form-group">
+                <label for="amount">Amount to Pay:</label>
+                <input type="text" id="amount" name="amount" placeholder="Rs0.00" required>
+            </div>
+            <div class="form-group">
+                <label for="payment-method">Payment Method:</label>
+                <select id="payment-method" name="payment-method" required>
+                    <option value="credit-card">Credit Card</option>
+                    <option value="debit-card">Debit Card</option>
+                    <option value="paypal">PayPal</option>
+                    <option value="net-banking">Net Banking</option>
+                </select>
+            </div>
+            <button type="submit" class="button">Proceed to Pay</button>
+        </form>
+
+        <div class="tracking">
+            <h2>Delivery Tracking</h2>
+            <p><strong>Order ID:</strong> #123453907206</p>
+            <p><strong>Estimated Delivery:</strong> Feb 20, 2025</p>
+            <p><strong>Current Status:</strong> Out for Delivery</p>
+            <p><strong>Delivery Address:</strong> 123 Greenfield, Springfield, IL</p>
+            <a href="#" class="button">Track Order</a>
+        </div>
+    </div>
+</body>
+</html>

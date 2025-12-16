@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesticide Store</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        nav ul li {
+            display: inline;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .container {
+            display: flex;
+            padding: 20px;
+        }
+        
+        .sidebar {
+            width: 25%;
+            padding: 15px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .main-content {
+            width: 75%;
+            padding: 10px;
+        }
+        .product-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: space-between;
+        }
+        
+        .product {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: calc(33.33% - 20px); /* Ensures three items per row */
+            box-sizing: border-box; /* Ensures proper sizing */
+        }
+        
+        
+        .product img {
+            width: 150px;
+            height: 150px;
+        }
+        .product .price {
+            text-decoration: line-through;
+            color: gray;
+        }
+        .product .discounted-price {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        .product button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            width: 100%;
+        }
+        /* Next Button at Bottom-Right Corner */
+        .next-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+        .next-btn:hover {
+            background: #45a049;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        #cart {
+            padding: 20px;
+            background: white;
+            margin: 20px auto;
+            width: 50%;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        #cart ul {
+            list-style: none;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Pesticide Store</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#cart">Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <aside class="sidebar">
+            <h3>Shop By</h3>
+            <h4>Price Range</h4>
+            <p>₹25 - ₹7600</p>
+            <input type="range" min="25" max="7600" step="1">
+            <h4>Size</h4>
+            <ul>
+                <li><input type="checkbox"> 1 Kg</li>
+                <li><input type="checkbox"> 100g</li>
+                <li><input type="checkbox"> 100ml</li>
+                <li><input type="checkbox"> 250ml</li>
+                <li><input type="checkbox"> 250g</li>
+                <li><input type="checkbox"> 300gm</li>
+            </ul>
+            <h3>Best Seller</h3>
+            <div class="product">
+                <img src="https://www.agriplexindia.com/cdn/shop/products/Solomon_2.png?v=1677908912" alt="Bayer Jump">
+                <h4>Bayer Jump - 29g</h4>
+                <p class="discounted-price">₹1000.00</p>
+                <button>to Cart</button>
+            </div>
+            <div class="product">
+                <img src="https://farmkey.in/uploads/product/Acrobat.jpg" alt="Syngenta Saaho">
+                <h4>Syngenta Saaho - 3251 Sds</h4>
+                <p class="discounted-price">₹1225.00</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="product">
+                <img src="https://m.media-amazon.com/images/I/61dRZH57+qL.AC_UF1000,1000_QL80.jpg" alt="Syngenta Saaho">
+                <h4>Syngenta Saaho - 3251 Sds</h4>
+                <p class="discounted-price">₹3000.00</p>
+                <button>Add to Cart</button>
+            </div>
+            
+        </aside>
+        
+        <section class="main-content">
+            <h2>Our Products</h2>
+            <div class="product-list">
+                <div class="product">
+                    <img src="https://5.imimg.com/data5/ECOM/Default/2024/5/422243909/KA/KL/RZ/87257331/atabron.jpg" alt="Abacin">
+                    <h3>Abacin - 100ml</h3>
+                    <p class="price">₹600.00</p>
+                    <p class="discounted-price">₹400.00</p>
+                    <a href="Payment.html"><button>Add to Cart</button></a>
+                </div>
+                <div class="product">
+                    <img src="https://www.agrowala.com/theme/images/product/img_1629724949799221414.webp" alt="Syngenta Saaho">
+                    <h4>Syngenta Saaho - 3251 Sds</h4>
+                    <p class="discounted-price">₹915.00</p>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img src="https://5.imimg.com/data5/SELLER/Default/2021/5/ED/ZF/IW/28154989/bayer-antracol-contact-agriculture-fungicide.JPG" alt="Syngenta Saaho">
+                    <h4>Syngenta Saaho - 3251 Sds</h4>
+                    <p class="discounted-price">₹800.00</p>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img src="https://cdn.dotpe.in/longtail/store-items/8009603/wFvBF5SG.jpeg" alt="Syngenta Saaho">
+                    <h4>Syngenta Saaho - 3251 Sds</h4>
+                    <p class="discounted-price">₹915.00</p>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwn7mw8UDu_pesGkHPPfyNOh66_FxAz4DAJw&s" alt="Syngenta Saaho">
+                    <h4>Syngenta Saaho - 3251 Sds</h4>
+                    <p class="discounted-price">₹915.00</p>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8J3E1POWNGVF7k--L4HVtk5Dw4sgFO-sB6A&s" alt="Syngenta Saaho">
+                    <h4>Syngenta Saaho - 3251 Sds</h4>
+                    <p class="discounted-price">₹915.00</p>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTADzRnFRDVnu8K0efG5Y65_H4MIwgYIr9g-Q&s" alt="Syngenta Saaho">
+                    <h4>Syngenta Saaho - 3251 Sds</h4>
+                    <p class="discounted-price">₹915.00</p>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img src="https://farmkey.in/uploads/antracol_.jpg" alt="Syngenta Saaho">
+                    <h4>Syngenta Saaho - 3251 Sds</h4>
+                    <p class="discounted-price">₹400.00</p>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img src="https://m.media-amazon.com/images/I/61Egakd1sOL.jpg" alt="Syngenta Saaho">
+                    <h4>Syngenta Saaho - 3251 Sds</h4>
+                    <p class="discounted-price">₹915.00</p>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img src="https://farmkey.in/uploads/product/CB.jpg" alt="Product 4">
+                    <h3>Product 4</h3>
+                    <p class="price">₹900.00</p>
+                    <p class="discounted-price">₹750.00</p>
+                    <button>Add to Cart</button>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <button class="next-btn" onclick="nextPage()">Next</button>
+
+<script>
+    function nextPage() {
+        window.location.href = "store_page2.html";
+    }
+</script>
+
+    
+    <footer>
+        <p>&copy; 2025 Pesticide Store. All rights reserved.</p>
+    </footer>
+    
+    
+</body>
+</html>

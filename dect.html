@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Disease Detection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+            width: 100%;
+            max-width: 800px;
+        }
+        
+        .page-title {
+            font-size: 28px;
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .upload-box {
+            border: 2px dashed #4CAF50;
+            border-radius: 10px;
+            background-color: #f0f9e8;
+            padding: 60px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: 30px;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .upload-box:hover {
+            background-color: #e8f5e9;
+        }
+        
+        .upload-instruction {
+            color: #555;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        
+        .upload-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #ddd;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            color: #999;
+        }
+        
+        .upload-preview {
+            max-width: 100%;
+            max-height: 300px;
+            margin: 0 auto;
+            display: none;
+            border-radius: 8px;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .option-button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .option-button i {
+            margin-right: 8px;
+        }
+        
+        .option-button:hover {
+            background-color: #388E3C;
+        }
+        
+        .detect-button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 0;
+            width: 100%;
+            max-width: 220px;
+            font-size: 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .detect-button:hover {
+            background-color: #388E3C;
+        }
+        
+        .result-container {
+            display: none;
+            margin-top: 30px;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        
+        .result-title {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .result-item {
+            margin-bottom: 10px;
+            padding: 10px;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .result-item strong {
+            color: #4CAF50;
+        }
+        
+        .result-confidence {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: white;
+            background-color: #4CAF50;
+            margin-left: 10px;
+        }
+        
+        .treatment-list {
+            margin-top: 10px;
+            margin-left: 20px;
+        }
+        
+        .treatment-list li {
+            margin-bottom: 5px;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .loading-spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #4CAF50;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+        
+        .camera-container {
+            display: none;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        
+        #cameraFeed {
+            width: 100%;
+            max-height: 400px;
+            border-radius: 8px;
+            background-color: #ddd;
+        }
+        
+        .camera-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+            gap: 10px;
+        }
+
+        .camera-button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .camera-button:hover {
+            background-color: #388E3C;
+        }
+        
+        .capture-button {
+            background-color: #FF5722;
+        }
+        
+        .capture-button:hover {
+            background-color: #E64A19;
+        }
+        
+        .material-icon {
+            font-size: 20px;
+            margin-right: 8px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .language-selection {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .language-selection label {
+            font-size: 16px;
+            margin-right: 10px;
+        }
+
+        .language-selection select {
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1 class="page-title">Plant Disease Detection</h1>
+
+        <div class="language-selection">
+            <label for="languageSelect">Select Language:</label>
+            <select id="languageSelect">
+                <option value="en">English</option>
+                <option value="hi">हिंदी (Hindi)</option>
+                <option value="ta">தமிழ் (Tamil)</option>
+                <option value="te">తెలుగు (Telugu)</option>
+                <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                <option value="ml">മലയാളം (Malayalam)</option>
+                <option value="bn">বাংলা (Bengali)</option>
+                <option value="mr">मराठी (Marathi)</option>
+                <option value="gu">ગુજરાતી (Gujarati)</option>
+                <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+            </select>
+        </div>
+        
+        <div class="button-group">
+            <button class="option-button" id="uploadButton">
+                <span class="material-icon material-icons">upload</span>
+                <span id="uploadButtonText">Upload Image</span>
+            </button>
+            <button class="option-button" id="cameraButton">
+                <span class="material-icon material-icons">camera_alt</span>
+                <span id="cameraButtonText">Use Camera</span>
+            </button>
+        </div>
+        
+        <div class="camera-container" id="cameraContainer">
+            <video id="cameraFeed" autoplay playsinline></video>
+            <div class="camera-controls">
+                <button class="camera-button capture-button" id="captureButton">
+                    <span class="material-icon material-icons">photo_camera</span>
+                    <span id="captureButtonText">Take Photo</span>
+                </button>
+                <button class="camera-button" id="switchCameraButton">
+                    <span class="material-icon material-icons">flip_camera_android</span>
+                    <span id="switchCameraButtonText">Switch Camera</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="upload-box" id="uploadBox">
+            <p class="upload-instruction" id="uploadInstruction">Drag and drop your image here or click to browse</p>
+            <div class="upload-icon" id="uploadIcon">
+                <span class="material-icons">image</span>
+            </div>
+            <img id="uploadPreview" class="upload-preview" alt="Plant preview">
+            <input type="file" id="fileInput" class="file-input" accept="image/*">
+        </div>
+        
+        <button class="detect-button" id="detectButton">
+            <span id="detectButtonText">Detect Disease</span>
+        </button>
+        
+        <div class="loading" id="loadingIndicator">
+            <div class="loading-spinner"></div>
+            <p id="loadingText">Analyzing image...</p>
+        </div>
+        
+        <div class="result-container" id="resultContainer">
+            <h2 class="result-title" id="resultTitle">Detection Results</h2>
+            <div class="result-item">
+                <p><strong id="diseaseLabel">Disease:</strong> <span id="diseaseName">Early Blight</span> <span class="result-confidence" id="confidenceScore">96%</span></p>
+            </div>
+            <div class="result-item">
+                <p><strong id="descriptionLabel">Description:</strong></p>
+                <p id="diseaseDescription">This appears to be Early Blight, a fungal disease caused by Alternaria solani. It's characterized by dark spots with concentric rings, often appearing on older leaves first.</p>
+            </div>
+            <div class="result-item">
+                <p><strong id="treatmentLabel">Treatment:</strong></p>
+                <ul class="treatment-list" id="treatmentList">
+                    <li>Remove and destroy infected leaves to prevent spread</li>
+                    <li>Apply a fungicide containing chlorothalonil or copper</li>
+                    <li>Maintain good air circulation around plants</li>
+                    <li>Water at the base of plants to keep foliage dry</li>
+                    <li>Rotate crops annually to reduce disease pressure</li>
+                </ul>
+            </div>
+        </div>
+        
+        <button class="detect-button" id="listenButton" style="margin-top: 20px;">
+            <span class="material-icon material-icons">volume_up</span>
+            <span id="listenText">Listen to Results</span>
+        </button>
+    </div>
+
+    <script>
+        // Translations for all supported languages
+        const translations = {
+            en: {
+                uploadInstruction: "Drag and drop your image here or click to browse",
+                detectButton: "Detect Disease",
+                loadingText: "Analyzing image...",
+                resultTitle: "Detection Results",
+                diseaseLabel: "Disease:",
+                descriptionLabel: "Description:",
+                treatmentLabel: "Treatment:",
+                listenText: "Listen to Results",
+                uploadButton: "Upload Image",
+                cameraButton: "Use Camera",
+                captureButton: "Take Photo",
+                switchCameraButton: "Switch Camera",
+                noImageAlert: "Please upload an image or take a photo first.",
+                cameraError: "Unable to access camera. Make sure you have granted camera permissions.",
+                imageError: "Please select an image file."
+            },
+            hi: {
+                uploadInstruction: "अपनी छवि को यहां खींचें और छोड़ें या ब्राउज़ करने के लिए क्लिक करें",
+                detectButton: "रोग का पता लगाएं",
+                loadingText: "छवि का विश्लेषण किया जा रहा है...",
+                resultTitle: "पता लगाने के परिणाम",
+                diseaseLabel: "रोग:",
+                descriptionLabel: "विवरण:",
+                treatmentLabel: "उपचार:",
+                listenText: "परिणाम सुनें",
+                uploadButton: "छवि अपलोड करें",
+                cameraButton: "कैमरा का उपयोग करें",
+                captureButton: "फोटो लें",
+                switchCameraButton: "कैमरा बदलें",
+                noImageAlert: "कृपया पहले एक छवि अपलोड करें या फोटो लें।",
+                cameraError: "कैमरा तक पहुंचने में असमर्थ। सुनिश्चित करें कि आपने कैमरा अनुमतियां दी हैं।",
+                imageError: "कृपया एक छवि फ़ाइल चुनें।"
+            },
+            ta: {
+                uploadInstruction: "உங்கள் படத்தை இங்கே இழுத்து விடவும் அல்லது உலாவ கிளிக் செய்யவும்",
+                detectButton: "நோயை கண்டறியவும்",
+                loadingText: "படத்தை பகுப்பாய்வு செய்கிறது...",
+                resultTitle: "கண்டறியும் முடிவுகள்",
+                diseaseLabel: "நோய்:",
+                descriptionLabel: "விளக்கம்:",
+                treatmentLabel: "சிகிச்சை:",
+                listenText: "முடிவுகளை கேட்கவும்",
+                uploadButton: "படத்தை பதிவேற்றவும்",
+                cameraButton: "கேமராவைப் பயன்படுத்தவும்",
+                captureButton: "புகைப்படம் எடு",
+                switchCameraButton: "கேமராவை மாற்றவும்",
+                noImageAlert: "முதலில் ஒரு படத்தை பதிவேற்றவும் அல்லது புகைப்படம் எடுக்கவும்",
+                cameraError: "கேமராவை அணுக முடியவில்லை. கேமரா அனுமதிகளை வழங்கியுள்ளீர்களா என்பதை சரிபார்க்கவும்.",
+                imageError: "ஒரு பட கோப்பைத் தேர்ந்தெடுக்கவும்"
+            },
+            te: {
+                uploadInstruction: "మీ చిత్రాన్ని ఇక్కడ డ్రాగ్ చేసి వదలండి లేదా బ్రౌజ్ చేయడానికి క్లిక్ చేయండి",
+                detectButton: "వ్యాధిని గుర్తించండి",
+                loadingText: "చిత్రాన్ని విశ్లేషిస్తోంది...",
+                resultTitle: "గుర్తింపు ఫలితాలు",
+                diseaseLabel: "వ్యాధి:",
+                descriptionLabel: "వివరణ:",
+                treatmentLabel: "చికిత్స:",
+                listenText: "ఫలితాలను వినండి",
+                uploadButton: "చిత్రాన్ని అప్లోడ్ చేయండి",
+                cameraButton: "కెమెరా ఉపయోగించండి",
+                captureButton: "ఫోటో తీయండి",
+                switchCameraButton: "కెమెరాను మార్చండి",
+                noImageAlert: "దయచేసి ముందు ఒక చిత్రాన్ని అప్లోడ్ చేయండి లేదా ఫోటో తీయండి.",
+                cameraError: "కెమెరాను యాక్సెస్ చేయలేకపోయింది. మీరు కెమెరా అనుమతులను ఇచ్చారని నిర్ధారించుకోండి.",
+                imageError: "దయచేసి ఒక చిత్ర ఫైల్‌ను ఎంచుకోండి."
+            },
+            kn: {
+                uploadInstruction: "ನಿಮ್ಮ ಚಿತ್ರವನ್ನು ಇಲ್ಲಿ ಎಳೆದು ಬಿಡಿ ಅಥವಾ ಬ್ರೌಸ್ ಮಾಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ",
+                detectButton: "ರೋಗವನ್ನು ಪತ್ತೆ ಮಾಡಿ",
+                loadingText: "ಚಿತ್ರವನ್ನು ವಿಶ್ಲೇಷಿಸಲಾಗುತ್ತಿದೆ...",
+                resultTitle: "ಪತ್ತೆಹಚ್ಚುವ ಫಲಿತಾಂಶಗಳು",
+                diseaseLabel: "ರೋಗ:",
+                descriptionLabel: "ವಿವರಣೆ:",
+                treatmentLabel: "ಚಿಕಿತ್ಸೆ:",
+                listenText: "ಫಲಿತಾಂಶಗಳನ್ನು ಕೇಳಿ",
+                uploadButton: "ಚಿತ್ರವನ್ನು ಅಪ್ಲೋಡ್ ಮಾಡಿ",
+                cameraButton: "ಕ್ಯಾಮೆರಾ ಬಳಸಿ",
+                captureButton: "ಫೋಟೋ ತೆಗೆದುಕೊಳ್ಳಿ",
+                switchCameraButton: "ಕ್ಯಾಮೆರಾವನ್ನು ಬದಲಾಯಿಸಿ",
+                noImageAlert: "ದಯವಿಟ್ಟು ಮೊದಲು ಒಂದು ಚಿತ್ರವನ್ನು ಅಪ್ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ಫೋಟೋ ತೆಗೆದುಕೊಳ್ಳಿ.",
+                cameraError: "ಕ್ಯಾಮೆರಾವನ್ನು ಪ್ರವೇಶಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನೀವು ಕ್ಯಾಮೆರಾ ಅನುಮತಿಗಳನ್ನು ನೀಡಿದ್ದೀರಿ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+                imageError: "ದಯವಿಟ್ಟು ಒಂದು ಚಿತ್ರ ಫೈಲ್‌ನನ್ನು ಆಯ್ಕೆ ಮಾಡಿ."
+            },
+            ml: {
+                uploadInstruction: "നിങ്ങളുടെ ഇമേജ് ഇവിടെ വലിച്ചിടുക അല്ലെങ്കിൽ ബ്രൗസ് ചെയ്യാൻ ക്ലിക്ക് ചെയ്യുക",
+                detectButton: "രോഗം കണ്ടെത്തുക",
+                loadingText: "ഇമേജ് വിശകലനം ചെയ്യുന്നു...",
+                resultTitle: "കണ്ടെത്തൽ ഫലങ്ങൾ",
+                diseaseLabel: "രോഗം:",
+                descriptionLabel: "വിവരണം:",
+                treatmentLabel: "ചികിത്സ:",
+                listenText: "ഫലങ്ങൾ കേൾക്കുക",
+                uploadButton: "ഇമേജ് അപ്ലോഡ് ചെയ്യുക",
+                cameraButton: "ക്യാമറ ഉപയോഗിക്കുക",
+                captureButton: "ഫോട്ടോ എടുക്കുക",
+                switchCameraButton: "ക്യാമറ മാറ്റുക",
+                noImageAlert: "ദയവായി ആദ്യം ഒരു ഇമേജ് അപ്ലോഡ് ചെയ്യുക അല്ലെങ്കിൽ ഫോട്ടോ എടുക്കുക.",
+                cameraError: "ക്യാമറയിലേക്ക് പ്രവേശിക്കാൻ കഴിയുന്നില്ല. നിങ്ങൾ ക്യാമറ അനുമതികൾ നൽകിയിട്ടുണ്ടെന്ന് ഉറപ്പാക്കുക.",
+                imageError: "ദയവായി ഒരു ഇമേജ് ഫയൽ തിരഞ്ഞെടുക്കുക."
+            },
+            bn: {
+                uploadInstruction: "আপনার ইমেজ এখানে টেনে আনুন বা ব্রাউজ করতে ক্লিক করুন",
+                detectButton: "রোগ সনাক্ত করুন",
+                loadingText: "ইমেজ বিশ্লেষণ করা হচ্ছে...",
+                resultTitle: "সনাক্তকরণ ফলাফল",
+                diseaseLabel: "রোগ:",
+                descriptionLabel: "বিবরণ:",
+                treatmentLabel: "চিকিৎসা:",
+                listenText: "ফলাফল শুনুন",
+                uploadButton: "ইমেজ আপলোড করুন",
+                cameraButton: "ক্যামেরা ব্যবহার করুন",
+                captureButton: "ফটো তোলুন",
+                switchCameraButton: "ক্যামেরা পরিবর্তন করুন",
+                noImageAlert: "অনুগ্রহ করে প্রথমে একটি ইমেজ আপলোড করুন বা ফটো তুলুন।",
+                cameraError: "ক্যামেরা অ্যাক্সেস করতে ব্যর্থ। নিশ্চিত করুন যে আপনি ক্যামেরা অনুমতি দিয়েছেন।",
+                imageError: "অনুগ্রহ করে একটি ইমেজ ফাইল নির্বাচন করুন।"
+            },
+            mr: {
+                uploadInstruction: "आपली प्रतिमा येथे ड्रॅग करा किंवा ब्राउझ करण्यासाठी क्लिक करा",
+                detectButton: "रोग शोधा",
+                loadingText: "प्रतिमेचे विश्लेषण करत आहे...",
+                resultTitle: "शोध परिणाम",
+                diseaseLabel: "रोग:",
+                descriptionLabel: "वर्णन:",
+                treatmentLabel: "उपचार:",
+                listenText: "परिणाम ऐका",
+                uploadButton: "प्रतिमा अपलोड करा",
+                cameraButton: "कॅमेरा वापरा",
+                captureButton: "फोटो काढा",
+                switchCameraButton: "कॅमेरा बदला",
+                noImageAlert: "कृपया प्रथम एक प्रतिमा अपलोड करा किंवा फोटो काढा.",
+                cameraError: "कॅमेरा प्रवेश करण्यास अक्षम. तुम्ही कॅमेरा परवानग्या दिल्या आहेत याची खात्री करा.",
+                imageError: "कृपया एक प्रतिमा फाइल निवडा."
+            },
+            gu: {
+                uploadInstruction: "તમારી છબીને અહીં ખેંચો અને છોડો અથવા બ્રાઉઝ કરવા માટે ક્લિક કરો",
+                detectButton: "રોગ શોધો",
+                loadingText: "છબીનું વિશ્લેષણ કરી રહ્યું છે...",
+                resultTitle: "શોધ પરિણામો",
+                diseaseLabel: "રોગ:",
+                descriptionLabel: "વર્ણન:",
+                treatmentLabel: "ઉપચાર:",
+                listenText: "પરિણામો સાંભળો",
+                uploadButton: "છબી અપલોડ કરો",
+                cameraButton: "કેમેરાનો ઉપયોગ કરો",
+                captureButton: "ફોટો લો",
+                switchCameraButton: "કેમેરા બદલો",
+                noImageAlert: "કૃપા કરીને પહેલા છબી અપલોડ કરો અથવા ફોટો લો.",
+                cameraError: "કેમેરા ઍક્સેસ કરવામાં અસમર્થ. ખાતરી કરો કે તમે કેમેરા પરવાનગીઓ આપી છે.",
+                imageError: "કૃપા કરીને છબી ફાઇલ પસંદ કરો."
+            },
+            pa: {
+                uploadInstruction: "ਆਪਣੀ ਇਮੇਜ ਨੂੰ ਇੱਥੇ ਖਿੱਚੋ ਅਤੇ ਛੱਡੋ ਜਾਂ ਬ੍ਰਾਉਜ਼ ਕਰਨ ਲਈ ਕਲਿੱਕ ਕਰੋ",
+                detectButton: "ਰੋਗ ਦਾ ਪਤਾ ਲਗਾਓ",
+                loadingText: "ਇਮੇਜ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ...",
+                resultTitle: "ਖੋਜ ਨਤੀਜੇ",
+                diseaseLabel: "ਰੋਗ:",
+                descriptionLabel: "ਵਰਣਨ:",
+                treatmentLabel: "ਇਲਾਜ:",
+                listenText: "ਨਤੀਜੇ ਸੁਣੋ",
+                uploadButton: "ਇਮੇਜ ਅਪਲੋਡ ਕਰੋ",
+                cameraButton: "ਕੈਮਰਾ ਵਰਤੋ",
+                captureButton: "ਫੋਟੋ ਲਓ",
+                switchCameraButton: "ਕੈਮਰਾ ਬਦਲੋ",
+                noImageAlert: "ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ ਇੱਕ ਇਮੇਜ ਅਪਲੋਡ ਕਰੋ ਜਾਂ ਫੋਟੋ ਲਓ.",
+                cameraError: "ਕੈਮਰਾ ਤੱਕ ਪਹੁੰਚਣ ਵਿੱਚ ਅਸਮਰੱਥ. ਇਹ ਸੁਨਿਸ਼ਚਿਤ ਕਰੋ ਕਿ ਤੁਸੀਂ ਕੈਮਰਾ ਅਨੁਮਤੀਆਂ ਦਿੱਤੀਆਂ ਹਨ.",
+                imageError: "ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ ਇਮੇਜ ਫਾਈਲ ਚੁਣੋ."
+            }
+        };
+
+        // Disease database with translations for all languages
+        const diseaseDatabase = {
+            "leaf_spot": {
+                name: {
+                    en: "Bacterial Leaf Spot",
+                    hi: "बैक्टीरियल लीफ स्पॉट",
+                    ta: "பாக்டீரியா இலை புள்ளி",
+                    te: "బాక్టీరియా లీఫ్ స్పాట్",
+                    kn: "ಬ್ಯಾಕ್ಟೀರಿಯಾ ಎಲೆ ಚುಕ್ಕೆ",
+                    ml: "ബാക്ടീരിയ ലീഫ് സ്പോട്ട്",
+                    bn: "ব্যাকটেরিয়াল লিফ স্পট",
+                    mr: "बॅक्टेरियल लीफ स्पॉट",
+                    gu: "બેક્ટેરિયલ લીફ સ્પોટ",
+                    pa: "ਬੈਕਟੀਰੀਅਲ ਲੀਫ ਸਪਾਟ"
+                },
+                confidence: 97,
+                description: {
+                    en: "Bacterial leaf spot is characterized by small, dark, water-soaked spots on leaves that may enlarge and coalesce.",
+                    hi: "बैक्टीरियल लीफ स्पॉट की विशेषता पत्तियों पर छोटे, काले, पानी से भरे धब्बे होते हैं जो बढ़ सकते हैं और एक साथ मिल सकते हैं।",
+                    ta: "பாக்டீரியா இலை புள்ளி என்பது சிறிய, இருண்ட, நீர் நிறைந்த புள்ளிகளால் வகைப்படுத்தப்படுகிறது, அவை பெரிதாக்கப்பட்டு ஒன்றிணைக்கப்படலாம்.",
+                    te: "బాక్టీరియా ఆకు మచ్చలు చిన్న, ముదురు, నీటితో నిండిన మచ్చలతో వర్గీకరించబడతాయి, అవి పెద్దవిగా మారి కలిసిపోతాయి.",
+                    kn: "ಬ್ಯಾಕ್ಟೀರಿಯಾ ಎಲೆ ಚುಕ್ಕೆಗಳು ಸಣ್ಣ, ಕಪ್ಪು, ನೀರಿನಿಂದ ತೊడಗಿದ ಚುಕ್ಕೆಗಳಿಂದ ಗುರುತಿಸಲ್ಪಡುತ್ತವೆ, ಅವು ಹಿಗ್ಗಬಹುದು ಮತ್ತು ಒಂದಾಗಬಹುದು.",
+                    ml: "ബാക്ടീരിയ ഇല സ്പോട്ട് ചെറിയ, ഇരുണ്ട, വെള്ളം കൊണ്ട് നിറഞ്ഞ പുള്ളികളാൽ സവിശേഷതയാണ്, അവ വലുതാകാനും ഒന്നിച്ചു ചേരാനും കഴിയും.",
+                    bn: "ব্যাকটেরিয়াল লিফ স্পট ছোট, গাঢ়, জলে ভেজা দাগ দ্বারা চিহ্নিত করা হয় যা বড় হতে পারে এবং একত্রিত হতে পারে।",
+                    mr: "बॅक्टेरियल लीफ स्पॉटचे वैशिष्ट्य म्हणजे पानावरील लहान, गडद, पाण्याने भरलेले डाग जे मोठे होऊन एकत्र येऊ शकतात.",
+                    gu: "બેક્ટેરિયલ લીફ સ્પોટ નાના, ઘેરા, પાણીથી ભીના ડાઘ દ્વારા વર્ગીકૃત થાય છે જે મોટા થઈ શકે છે અને એકસાથે જોડાઈ શકે છે.",
+                    pa: "ਬੈਕਟੀਰੀਅਲ ਲੀਫ ਸਪਾਟ ਛੋਟੇ, ਗੂੜ੍ਹੇ, ਪਾਣੀ ਨਾਲ ਭਿੱਜੇ ਧੱਬੇ ਦੁਆਰਾ ਦਰਸਾਇਆ ਜਾਂਦਾ ਹੈ ਜੋ ਵੱਡਾ ਹੋ ਸਕਦਾ ਹੈ ਅਤੇ ਇਕੱਠੇ ਹੋ ਸਕਦਾ ਹੈ."
+                },
+                treatments: {
+                    en: [
+                        "Remove and destroy infected plant parts",
+                        "Avoid overhead watering to reduce moisture on leaves",
+                        "Apply copper-based bactericide as preventative",
+                        "Ensure proper spacing between plants for air circulation",
+                        "Practice crop rotation"
+                    ],
+                    hi: [
+                        "संक्रमित पौधे के हिस्सों को हटा दें और नष्ट कर दें",
+                        "पत्तियों पर नमी को कम करने के लिए ऊपर से पानी देने से बचें",
+                        "निवारक के रूप में तांबे-आधारित जीवाणुनाशक लगाएं",
+                        "हवा के संचार के लिए पौधों के बीच उचित दूरी सुनिश्चित करें",
+                        "फसल चक्रण का अभ्यास करें"
+                    ],
+                    ta: [
+                        "பாதிக்கப்பட்ட தாவர பாகங்களை அகற்றி அழிக்கவும்",
+                        "இலைகளில் ஈரப்பதத்தை குறைக்க மேலே நீர்ப்பாசனத்தை தவிர்க்கவும்",
+                        "தடுப்பு நடவடிக்கையாக தாமிர அடிப்படையிலான பாக்டீரிசைடு பயன்படுத்தவும்",
+                        "காற்று சுழற்சிக்காக தாவரங்களுக்கு இடையே சரியான இடைவெளியை உறுதி செய்யவும்",
+                        "பயிர் சுழற்சியை பயிற்சி செய்யவும்"
+                    ],
+                    te: [
+                        "సోకిన మొక్కల భాగాలను తీసేయండి మరియు నాశనం చేయండి",
+                        "ఆకులపై తేమను తగ్గించడానికి పై నుండి నీటిపోయడం నివారించండి",
+                        "నివారణగా రాగి-ఆధారిత బ్యాక్టీరియానాశినిని వాడండి",
+                        "గాలి ప్రసరణ కోసం మొక్కల మధ్య సరైన దూరం నిర్ధారించండి",
+                        "పంట మార్పిడిని అభ్యసించండి"
+                    ],
+                    kn: [
+                        "ಸೋಂಕು ಹರಡಿದ ಸಸ್ಯದ ಭಾಗಗಳನ್ನು ತೆಗೆದುಹಾಕಿ ಮತ್ತು ನಾಶಪಡಿಸಿ",
+                        "ಎಲೆಗಳ ಮೇಲೆ ತೇವವನ್ನು ಕಡಿಮೆ ಮಾಡಲು ಮೇಲಿನ ನೀರಾವರಿಯನ್ನು ತಪ್ಪಿಸಿ",
+                        "ತಡೆಗಟ್ಟುವಿಕೆಯಾಗಿ ತಾಮ್ರ-ಆಧಾರಿತ ಬ್ಯಾಕ್ಟೀರಿಯಾನಾಶಕವನ್ನು ಅನ್ವಯಿಸಿ",
+                        "ಗಾಳಿ ಸಂಚಾರಕ್ಕಾಗಿ ಸಸ್ಯಗಳ ನಡುವೆ ಸರಿಯಾದ ಅಂತರವನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ",
+                        "ಪೈರು ವರ್ತನೆ ಅಭ್ಯಾಸ ಮಾಡಿ"
+                    ],
+                    ml: [
+                        "ബാധിച്ച ചെടിയുടെ ഭാഗങ്ങൾ നീക്കം ചെയ്ത് നശിപ്പിക്കുക",
+                        "ഇലകളിലെ ഈർപ്പം കുറയ്ക്കാൻ മുകളിൽ നിന്ന് നീരൊഴുക്ക",
+                        ],
+                        ml: [
+                            "ബാധിച്ച ചെടിയുടെ ഭാഗങ്ങൾ നീക്കം ചെയ്ത് നശിപ്പിക്കുക",
+                            "ഇലകളിലെ ഈർപ്പം കുറയ്ക്കാൻ മുകളിൽ നിന്ന് നീരൊഴുക്ക് ഒഴിവാക്കുക",
+                            "തടയുന്നതിന് ചെമ്പ് അടിസ്ഥാനമാക്കിയ ബാക്ടീരിയാനാശിനി പ്രയോഗിക്കുക",
+                            "വായു സഞ്ചാരത്തിനായി ചെടികൾക്കിടയിൽ ശരിയായ ഇടവേള ഉറപ്പാക്കുക",
+                            "കൃഷി ഭ്രമണം പരിശീലിക്കുക"
+                        ],
+                        bn: [
+                            "সংক্রামিত গাছের অংশগুলি সরিয়ে ফেলুন এবং ধ্বংস করুন",
+                            "পাতায় আর্দ্রতা কমাতে ওভারহেড ওয়াটারিং এড়িয়ে চলুন",
+                            "প্রতিরোধমূলক হিসাবে তামা-ভিত্তিক ব্যাকটেরিয়ানাশক প্রয়োগ করুন",
+                            "বায়ু চলাচলের জন্য গাছের মধ্যে সঠিক দূরত্ব নিশ্চিত করুন",
+                            "ফসল আবর্তন অনুশীলন করুন"
+                        ],
+                        mr: [
+                            "संसर्ग झालेल्या वनस्पतीच्या भागांना काढून टाका आणि नष्ट करा",
+                            "पानांवर ओलावा कमी करण्यासाठी वरून पाणी देणे टाळा",
+                            "प्रतिबंधात्मक म्हणून तांबे-आधारित जीवाणुनाशक वापरा",
+                            "हवेच्या वहनासाठी झाडांमध्ये योग्य अंतर ठेवा",
+                            "पिक फेरफार करा"
+                        ],
+                        gu: [
+                            "ચેપગ્રસ્ત છોડના ભાગોને દૂર કરો અને નાશ કરો",
+                            "પાંદડા પર ભેજ ઘટાડવા માટે ઓવરહેડ વોટરિંગથી બચો",
+                            "પ્રતિબંધક તરીકે તાંબા-આધારિત બેક્ટેરિસાઇડ લગાવો",
+                            "હવાના વહન માટે છોડ વચ્ચે યોગ્ય અંતર જાળવો",
+                            "ક્રોપ રોટેશનનો અભ્યાસ કરો"
+                        ],
+                        pa: [
+                            "ਸੰਕਰਮਿਤ ਪੌਦੇ ਦੇ ਹਿੱਸਿਆਂ ਨੂੰ ਹਟਾਓ ਅਤੇ ਨਸ਼ਟ ਕਰੋ",
+                            "ਪੱਤਿਆਂ 'ਤੇ ਨਮੀ ਨੂੰ ਘਟਾਉਣ ਲਈ ਓਵਰਹੈੱਡ ਪਾਣੀ ਦੇਣ ਤੋਂ ਬਚੋ",
+                            "ਰੋਕਥਾਮ ਦੇ ਤੌਰ 'ਤੇ ਤਾਂਬੇ-ਅਧਾਰਤ ਬੈਕਟੀਰੀਆਨਾਸ਼ਕ ਲਗਾਓ",
+                            "ਹਵਾ ਦੇ ਸੰਚਾਰ ਲਈ ਪੌਦਿਆਂ ਵਿਚਕਾਰ ਢੁਕਵੀਂ ਦੂਰੀ ਨੂੰ ਯਕੀਨੀ ਬਣਾਓ",
+                            "ਫਸਲ ਰੋਟੇਸ਼ਨ ਦਾ ਅਭਿਆਸ ਕਰੋ"
+                        ]
+                    }
+                },
+                "late_blight": {
+                    name: {
+                        en: "Late Blight",
+                        hi: "लेट ब्लाइट",
+                        ta: "தாமதமான ப்ளைட்",
+                        te: "లేట్ బ్లైట్",
+                        kn: "ಲೇಟ್ ಬ್ಲೈಟ್",
+                        ml: "ലേറ്റ് ബ്ലൈറ്റ്",
+                        bn: "লেট ব্লাইট",
+                        mr: "लेट ब्लाइट",
+                        gu: "લેટ બ્લાઇટ",
+                        pa: "ਲੇਟ ਬਲਾਈਟ"
+                    },
+                    confidence: 95,
+                    description: {
+                        en: "Late blight is a destructive disease caused by the fungus-like organism Phytophthora infestans.",
+                        hi: "लेट ब्लाइट एक विनाशकारी बीमारी है जो फाइटोफ्थोरा इन्फेस्टन्स नामक फंगस जैसे जीव के कारण होती है।",
+                        ta: "தாமதமான ப்ளைட் என்பது Phytophthora infestans என்ற பூஞ்சை போன்ற உயிரினத்தால் ஏற்படும் ஒரு அழிவு நோயாகும்.",
+                        te: "లేట్ బ్లైట్ ఫైటోఫ్తోరా ఇన్ఫెస్టన్స్ అనే ఫంగస్ వంటి జీవి వలన కలిగే ఒక విధ్వంసక రోగం.",
+                        kn: "ಲೇಟ್ ಬ್ಲೈಟ್ ಎಂಬುದು ಫೈಟೊಫ್ತೊರ ಇನ್ಫೆಸ್ಟಾನ್ಸ್ ಎಂಬ ಬೂಷ್ಟು ಹೋಲುವ ಜೀವಿಯಿಂದ ಉಂಟಾಗುವ ವಿನಾಶಕಾರಿ ರೋಗ.",
+                        ml: "ലേറ്റ് ബ്ലൈറ്റ് എന്നത് ഫൈറ്റോഫ്തോറ ഇൻഫെസ്റ്റൻസ് എന്ന ഫംഗസ് പോലുള്ള ജീവിയാണ്.",
+                        bn: "লেট ব্লাইট একটি ধ্বংসাত্মক রোগ যা ফাইটোফথোরা ইনফেস্ট্যান্স নামক ছত্রাকের মতো জীব দ্বারা সৃষ্ট।",
+                        mr: "लेट ब्लाइट हा फायटोफ्थोरा इन्फेस्टन्स नावाच्या बुरशीसारख्या जीवामुळे होणारा एक विध्वंसक रोग आहे.",
+                        gu: "લેટ બ્લાઇટ એ ફાયટોફ્થોરા ઇન્ફેસ્ટન્સ નામના ફૂગ જેવા જીવ દ્વારા થતો એક વિનાશક રોગ છે.",
+                        pa: "ਲੇਟ ਬਲਾਈਟ ਫਾਈਟੋਫਥੋਰਾ ਇਨਫੈਸਟੈਂਸ ਨਾਮਕ ਫੰਗਸ ਵਰਗੇ ਜੀਵ ਦੁਆਰਾ ਹੋਣ ਵਾਲੀ ਇੱਕ ਵਿਨਾਸ਼ਕਾਰੀ ਬਿਮਾਰੀ ਹੈ."
+                    },
+                    treatments: {
+                        en: [
+                            "Remove and destroy infected plants immediately",
+                            "Apply fungicides containing chlorothalonil or copper as preventative",
+                            "Avoid overhead irrigation and water early in the day",
+                            "Ensure good air circulation around plants",
+                            "Use resistant varieties when available"
+                        ],
+                        hi: [
+                            "संक्रमित पौधों को तुरंत हटा दें और नष्ट कर दें",
+                            "निवारक के रूप में क्लोरोथालोनिल या तांबे युक्त कवकनाशी लगाएं",
+                            "ऊपर से सिंचाई से बचें और दिन में जल्दी पानी दें",
+                            "पौधों के आसपास अच्छी हवा का संचार सुनिश्चित करें",
+                            "उपलब्ध होने पर प्रतिरोधी किस्मों का उपयोग करें"
+                        ],
+                        ta: [
+                            "பாதிக்கப்பட்ட தாவரங்களை உடனடியாக அகற்றி அழிக்கவும்",
+                            "தடுப்பு நடவடிக்கையாக chlorothalonil அல்லது தாமிரம் கொண்ட பூஞ்சைக்கொல்லிகளை பயன்படுத்தவும்",
+                            "மேலே நீர்ப்பாசனத்தை தவிர்த்து காலையில் தண்ணீர் கொடுக்கவும்",
+                            "தாவரங்களைச் சுற்றி நல்ல காற்று சுழற்சியை உறுதி செய்யவும்",
+                            "கிடைக்கும்போது எதிர்ப்பு வகைகளைப் பயன்படுத்தவும்"
+                        ],
+                        te: [
+                            "సోకిన మొక్కలను వెంటనే తీసేయండి మరియు నాశనం చేయండి",
+                            "నివారణగా క్లోరోథాలోనిల్ లేదా రాగి కలిగిన ఫంగిసైడ్లను వాడండి",
+                            "పై నుండి నీటిపోయడం నివారించి, రోజు ప్రారంభంలోనే నీరు పోయండి",
+                            "మొక్కల చుట్టూ మంచి గాలి ప్రసరణ ఉండేలా చూసుకోండి",
+                            "అందుబాటులో ఉన్నప్పుడు నిరోధక రకాలను ఉపయోగించండి"
+                        ],
+                        kn: [
+                            "ಸೋಂಕು ಹರಡಿದ ಸಸ್ಯಗಳನ್ನು ತಕ್ಷಣ ತೆಗೆದುಹಾಕಿ ಮತ್ತು ನಾಶಪಡಿಸಿ",
+                            "ನಿವಾರಕವಾಗಿ ಕ್ಲೋರೋಥಲೋನಿಲ್ ಅಥವಾ ತಾಮ್ರವನ್ನು ಹೊಂದಿರುವ ಫಂಗಿಸೈಡ್ಗಳನ್ನು ಬಳಸಿ",
+                            "ಮೇಲಿನ ನೀರಾವರಿಯನ್ನು ತಪ್ಪಿಸಿ ಮತ್ತು ದಿನದ ಆರಂಭದಲ್ಲಿ ನೀರು ನೀಡಿ",
+                            "ಸಸ್ಯಗಳ ಸುತ್ತ ಉತ್ತಮ ಗಾಳಿ ಸಂಚಾರವನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ",
+                            "ಲಭ್ಯವಿರುವಾಗ ಪ್ರತಿರೋಧಕ ಪ್ರಭೇದಗಳನ್ನು ಬಳಸಿ"
+                        ],
+                        ml: [
+                            "ബാധിച്ച ചെടികൾ ഉടൻ നീക്കം ചെയ്ത് നശിപ്പിക്കുക",
+                            "തടയുന്നതിന് ക്ലോറോതലോനിൽ അല്ലെങ്കിൽ ചെമ്പ് അടങ്ങിയ ഫംഗിസൈഡുകൾ പ്രയോഗിക്കുക",
+                            "മുകളിൽ നിന്നുള്ള നീരൊഴുക്ക് ഒഴിവാക്കി രാവിലെ വെളുപ്പിന് വെള്ളം നൽകുക",
+                            "ചെടികൾക്ക് ചുറ്റും നല്ല വായു സഞ്ചാരം ഉറപ്പാക്കുക",
+                            "ലഭ്യമാകുമ്പോൾ പ്രതിരോധ ഇനങ്ങൾ ഉപയോഗിക്കുക"
+                        ],
+                        bn: [
+                            "সংক্রামিত গাছগুলি অবিলম্বে সরিয়ে ফেলুন এবং ধ্বংস করুন",
+                            "প্রতিরোধমূলক হিসাবে ক্লোরোথালোনিল বা তামা যুক্ত ছত্রাকনাশক প্রয়োগ করুন",
+                            "ওভারহেড সেচ এড়িয়ে দিন এবং দিনের শুরুতে জল দিন",
+                            "গাছের চারপাশে ভাল বায়ু চলাচল নিশ্চিত করুন",
+                            "যখন পাওয়া যায় প্রতিরোধী জাত ব্যবহার করুন"
+                        ],
+                        mr: [
+                            "संसर्ग झालेल्या वनस्पतींना लगेच काढून टाका आणि नष्ट करा",
+                            "प्रतिबंधात्मक म्हणून क्लोरोथॅलोनिल किंवा तांबे असलेले फंगिसायड वापरा",
+                            "वरून पाणी देणे टाळा आणि दिवसाच्या सकाळी पाणी द्या",
+                            "झाडांना चांगली हवा फिरू द्या",
+                            "उपलब्ध असल्यास प्रतिरोधक जाती वापरा"
+                        ],
+                        gu: [
+                            "ચેપગ્રસ્ત છોડને તરત જ દૂર કરો અને નાશ કરો",
+                            "પ્રતિબંધક તરીકે ક્લોરોથાલોનિલ અથવા તાંબા ધરાવતા ફૂગનાશક લગાવો",
+                            "ઓવરહેડ સિંચાઈથી બચો અને દિવસની શરૂઆતમાં પાણી આપો",
+                            "છોડની આસપાસ સારી હવાનું પરિભ્રમણ સુનિશ્ચિત કરો",
+                            "જ્યારે ઉપલબ્ધ હોય ત્યારે પ્રતિરોધક કિસ્મોનો ઉપયોગ કરો"
+                        ],
+                        pa: [
+                            "ਸੰਕਰਮਿਤ ਪੌਦਿਆਂ ਨੂੰ ਤੁਰੰਤ ਹਟਾਓ ਅਤੇ ਨਸ਼ਟ ਕਰੋ",
+                            "ਰੋਕਥਾਮ ਦੇ ਤੌਰ 'ਤੇ ਕਲੋਰੋਥੈਲੋਨਿਲ ਜਾਂ ਤਾਂਬੇ ਵਾਲੇ ਫੰਗੀਸਾਈਡ ਲਗਾਓ",
+                            "ਓਵਰਹੈੱਡ ਸਿੰਜਾਈ ਤੋਂ ਬਚੋ ਅਤੇ ਦਿਨ ਦੀ ਸ਼ੁਰੂਆਤ ਵਿੱਚ ਪਾਣੀ ਦਿਓ",
+                            "ਪੌਦਿਆਂ ਦੇ ਆਲੇ-ਦੁਆਲੇ ਚੰਗੀ ਹਵਾ ਦੇ ਚੱਕਰ ਨੂੰ ਯਕੀਨੀ ਬਣਾਓ",
+                            "ਜਦੋਂ ਉਪਲਬਧ ਹੋਵੇ ਤਾਂ ਪ੍ਰਤੀਰੋਧੀ ਕਿਸਮਾਂ ਦੀ ਵਰਤੋਂ ਕਰੋ"
+                        ]
+                    }
+                },
+                "powdery_mildew": {
+                    name: {
+                        en: "Powdery Mildew",
+                        hi: "पाउडर फफूंदी",
+                        ta: "பவுடர் துரு",
+                        te: "పౌడరీ మిల్డ్యూ",
+                        kn: "ಪೌಡರಿ ಮಿಲ್ಡ್ಯೂ",
+                        ml: "പൗഡറി മിൽഡ്യൂ",
+                        bn: "পাউডারি মিলডিউ",
+                        mr: "पावडर मिल्ड्यू",
+                        gu: "પાઉડરી મિલ્ડ્યુ",
+                        pa: "ਪਾਊਡਰੀ ਮਿਲਡਿਊ"
+                    },
+                    confidence: 93,
+                    description: {
+                        en: "Powdery mildew appears as white, powdery spots on leaf surfaces, stems, and sometimes fruit.",
+                        hi: "पाउडर फफूंदी पत्तियों की सतह, तने और कभी-कभी फलों पर सफेद, पाउडर जैसे धब्बे के रूप में दिखाई देती है।",
+                        ta: "பவுடர் துரு என்பது இலைகளின் மேற்பரப்புகளில், தண்டுகளில் மற்றும் சில நேரங்களில் பழங்களில் வெள்ளை, பவுடர் போன்ற புள்ளிகளாக தோன்றும்.",
+                        te: "పౌడరీ మిల్డ్యూ ఆకుల ఉపరితలాలు, కాండాలు మరియు కొన్నిసార్లు పండ్లపై తెల్లని, పొడి మచ్చలుగా కనిపిస్తుంది.",
+                        kn: "ಪೌಡರಿ ಮಿಲ್ಡ್ಯೂ ಎಲೆಗಳ ಮೇಲ್ಮೈ, ಕಾಂಡ ಮತ್ತು ಕೆಲವೊಮ್ಮೆ ಹಣ್ಣುಗಳ ಮೇಲೆ ಬಿಳಿ, ಪುಡಿ ತೆರನಾದ ಚುಕ್ಕೆಗಳಾಗಿ ಕಾಣಿಸುತ್ತದೆ.",
+                        ml: "പൗഡറി മിൽഡ്യൂ ഇലകളുടെ ഉപരിതലത്തിൽ, തണ്ടുകളിൽ, ചിലപ്പോൾ പഴങ്ങളിൽ വെളുത്ത, പൊടിയുള്ള പുള്ളികളായി കാണപ്പെടുന്നു.",
+                        bn: "পাউডারি মিলডিউ পাতার পৃষ্ঠতল, কাণ্ড এবং কখনও কখনও ফলে সাদা, গুঁড়া দাগ হিসাবে দেখা যায়।",
+                        mr: "पावडर मिल्ड्यू पानांच्या पृष्ठभागावर, खोडांवर आणि कधीकधी फळांवर पांढऱ्या, पावडरसारख्या डागांप्रमाणे दिसते.",
+                        gu: "પાઉડરી મિલ્ડ્યુ પાંદડાની સપાટી, દાંડી અને ક્યારેક ફળ પર સફેદ, પાવડર જેવા ડાઘ તરીકે દેખાય છે.",
+                        pa: "ਪਾਊਡਰੀ ਮਿਲਡਿਊ ਪੱਤਿਆਂ ਦੀ ਸਤਹ, ਤਣੇ ਅਤੇ ਕਈ ਵਾਰ ਫਲਾਂ 'ਤੇ ਚਿੱਟੇ, ਪਾਊਡਰ ਵਰਗੇ ਧੱਬੇ ਦੇ ਰੂਪ ਵਿੱਚ ਦਿਖਾਈ ਦਿੰਦੀ ਹੈ."
+                    },
+                    treatments: {
+                        en: [
+                            "Apply sulfur-based fungicide or neem oil",
+                            "Improve air circulation around plants",
+                            "Remove and destroy severely infected plant parts",
+                            "Water at the base of plants to keep foliage dry",
+                            "Use resistant varieties when possible"
+                        ],
+                        hi: [
+                            "सल्फर-आधारित कवकनाशी या नीम का तेल लगाएं",
+                            "पौधों के आसपास हवा के संचार में सुधार करें",
+                            "गंभीर रूप से संक्रमित पौधे के हिस्सों को हटा दें और नष्ट कर दें",
+                            "पत्तियों को सूखा रखने के लिए पौधों के आधार पर पानी दें",
+                            "जब संभव हो तो प्रतिरोधी किस्मों का उपयोग करें"
+                        ],
+                        ta: [
+                            "கந்தக அடிப்படையிலான பூஞ்சைக்கொல்லி அல்லது வேப்ப எண்ணெய் பயன்படுத்தவும்",
+                            "தாவரங்களைச் சுற்றி காற்று சுழற்சியை மேம்படுத்தவும்",
+                            "கடுமையாக பாதிக்கப்பட்ட தாவர பாகங்களை அகற்றி அழிக்கவும்",
+                            "இலைகளை உலர வைக்க தாவரங்களின் அடிப்பகுதியில் தண்ணீர் கொடுக்கவும்",
+                            "முடிந்தால் எதிர்ப்பு வகைகளைப் பயன்படுத்தவும்"
+                        ],
+                        te: [
+                            "సల్ఫర్-ఆధారిత ఫంగిసైడ్ లేదా వేప నూనె వాడండి",
+                            "మొక్కల చుట్టూ గాలి ప్రసరణను మెరుగుపరచండి",
+                            "తీవ్రంగా సోకిన మొక్కల భాగాలను తీసేయండి మరియు నాశనం చేయండి",
+                            "ఆకులను పొడిగా ఉంచడానికి మొక్కల బేస్ వద్ద నీరు పోయండి",
+                            "సాధ్యమైనప్పుడు నిరోధక రకాలను ఉపయోగించండి"
+                        ],
+                        kn: [
+                            "ಸಲ್ಫರ್-ಆಧಾರಿತ ಫಂಗಿಸೈಡ್ ಅಥವಾ ಬೇವಿನ ಎಣ್ಣೆ ಬಳಸಿ",
+                            "ಸಸ್ಯಗಳ ಸುತ್ತ ಗಾಳಿ ಸಂಚಾರವನ್ನು ಸುಧಾರಿಸಿ",
+                            "ತೀವ್ರವಾಗಿ ಸೋಂಕು ಹರಡಿದ ಸಸ್ಯದ ಭಾಗಗಳನ್ನು ತೆಗೆದುಹಾಕಿ ಮತ್ತು ನಾಶಪಡಿಸಿ",
+                            "ಎಲೆಗಳನ್ನು ಒಣಗಿರುವಂತೆ ಮಾಡಲು ಸಸ್ಯಗಳ ಬುಡದಲ್ಲಿ ನೀರು ನೀಡಿ",
+                            "ಸಾಧ್ಯವಾದಾಗ ನಿರೋಧಕ ಪ್ರಭೇದಗಳನ್ನು ಬಳಸಿ"
+                        ],
+                        ml: [
+                            "സൾഫർ-അടിസ്ഥാനമാക്കിയുള്ള ഫംഗിസൈഡ് അല്ലെങ്കിൽ വേപ്പെണ്ണ പ്രയോഗിക്കുക",
+                            "ചെടികൾക്ക് ചുറ്റുമുള്ള വായു സഞ്ചാരം മെച്ചപ്പെടുത്തുക",
+                            "കടുത്ത ബാധയേറ്റ ചെടിയുടെ ഭാഗങ്ങൾ നീക്കം ചെയ്ത് നശിപ്പിക്കുക",
+                            "ഇലകൾ വരണ്ടതായി സൂക്ഷിക്കാൻ ചെടികളുടെ അടിയിൽ വെള്ളം നൽകുക",
+                            "സാധ്യമാകുമ്പോൾ പ്രതിരോധ ഇനങ്ങൾ ഉപയോഗിക്കുക"
+                        ],
+                        bn: [
+                            "সালফার-ভিত্তিক ছত্রাকনাশক বা নিম তেল প্রয়োগ করুন",
+                            "গাছের চারপাশে বায়ু চলাচল উন্নত করুন",
+                            "গুরুতরভাবে সংক্রামিত গাছের অংশগুলি সরিয়ে ফেলুন এবং ধ্বংস করুন",
+                            "পাতা শুকনো রাখতে গাছের গোড়ায় জল দিন",
+                            "যখন সম্ভব প্রতিরোধী জাত ব্যবহার করুন"
+                        ],
+                        mr: [
+                            "सल्फर-आधारित फंगिसायड किंवा कडुनिंबाचे तेल वापरा",
+                            "झाडांना चांगली हवा फिरू द्या",
+                            "तीव्र संसर्ग झालेल्या वनस्पतीच्या भागांना काढून टाका आणि नष्ट करा",
+                            "पाने कोरडी ठेवण्यासाठी झाडांच्या मुळाशी पाणी द्या",
+                            "शक्य असेल तर प्रतिरोधक जाती वापरा"
+                        ],
+                        gu: [
+                            "સલ્ફર-આધારિત ફૂગનાશક અથવા લીમડાનું તેલ લગાવો",
+                            "છોડની આસપાસ હવાનું પરિભ્રમણ સુધારો",
+                            "ગંભીર રીતે ચેપગ્રસ્ત છોડના ભાગોને દૂર કરો અને નાશ કરો",
+                            "પાંદડાઓને સૂકા રાખવા છોડના પાયા પર પાણી આપો",
+                            "જ્યારે શક્ય હોય ત્યારે પ્રતિરોધક કિસ્મોનો ઉપયોગ કરો"
+                        ],
+                        pa: [
+                            "ਸਲਫਰ-ਅਧਾਰਤ ਫੰਗੀਸਾਈਡ ਜਾਂ ਨੀਮ ਦੇ ਤੇਲ ਲਗਾਓ",
+                            "ਪੌਦਿਆਂ ਦੇ ਆਲੇ-ਦੁਆਲੇ ਹਵਾ ਦੇ ਚੱਕਰ ਨੂੰ ਬਿਹਤਰ ਬਣਾਓ",
+                            "ਗੰਭੀਰ ਰੂਪ ਤੋਂ ਸੰਕਰਮਿਤ ਪੌਦੇ ਦੇ ਹਿੱਸਿਆਂ ਨੂੰ ਹਟਾਓ ਅਤੇ ਨਸ਼ਟ ਕਰੋ",
+                            "ਪੱਤੀਆਂ ਨੂੰ ਸੁੱਕਾ ਰੱਖਣ ਲਈ ਪੌਦਿਆਂ ਦੇ ਅਧਾਰ ਤੇ ਪਾਣੀ ਦਿਓ",
+                            "ਜਦੋਂ ਸੰਭਵ ਹੋਵੇ ਤਾਂ ਪ੍ਰਤੀਰੋਧੀ ਕਿਸਮਾਂ ਦੀ ਵਰਤੋਂ ਕਰੋ"
+                        ]
+                    }
+                }
+            };
+    
+            // DOM Elements
+            const uploadBox = document.getElementById('uploadBox');
+            const uploadIcon = document.getElementById('uploadIcon');
+            const uploadInstruction = document.getElementById('uploadInstruction');
+            const fileInput = document.getElementById('fileInput');
+            const uploadPreview = document.getElementById('uploadPreview');
+            const detectButton = document.getElementById('detectButton');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+            const loadingText = document.getElementById('loadingText');
+            const resultContainer = document.getElementById('resultContainer');
+            const resultTitle = document.getElementById('resultTitle');
+            const diseaseName = document.getElementById('diseaseName');
+            const diseaseLabel = document.getElementById('diseaseLabel');
+            const confidenceScore = document.getElementById('confidenceScore');
+            const diseaseDescription = document.getElementById('diseaseDescription');
+            const descriptionLabel = document.getElementById('descriptionLabel');
+            const treatmentList = document.getElementById('treatmentList');
+            const treatmentLabel = document.getElementById('treatmentLabel');
+            const languageSelect = document.getElementById('languageSelect');
+            const listenButton = document.getElementById('listenButton');
+            const listenText = document.getElementById('listenText');
+            const uploadButton = document.getElementById('uploadButton');
+            const cameraButton = document.getElementById('cameraButton');
+            const captureButton = document.getElementById('captureButton');
+            const switchCameraButton = document.getElementById('switchCameraButton');
+            const uploadButtonText = document.getElementById('uploadButtonText');
+            const cameraButtonText = document.getElementById('cameraButtonText');
+            const captureButtonText = document.getElementById('captureButtonText');
+            const switchCameraButtonText = document.getElementById('switchCameraButtonText');
+            const detectButtonText = document.getElementById('detectButtonText');
+            
+            // Camera elements
+            const cameraContainer = document.getElementById('cameraContainer');
+            const cameraFeed = document.getElementById('cameraFeed');
+            
+            let uploadedFile = null;
+            let stream = null;
+            let facingMode = "environment";
+            let currentLanguage = "en";
+            let currentDisease = null;
+            
+            // Initialize the app
+            function init() {
+                updateUIText();
+                setupEventListeners();
+            }
+            
+            function updateUIText() {
+                currentLanguage = languageSelect.value;
+                const lang = translations[currentLanguage] || translations.en;
+                
+                uploadInstruction.textContent = lang.uploadInstruction;
+                detectButtonText.textContent = lang.detectButton;
+                loadingText.textContent = lang.loadingText;
+                resultTitle.textContent = lang.resultTitle;
+                diseaseLabel.textContent = lang.diseaseLabel;
+                descriptionLabel.textContent = lang.descriptionLabel;
+                treatmentLabel.textContent = lang.treatmentLabel;
+                listenText.textContent = lang.listenText;
+                uploadButtonText.textContent = lang.uploadButton;
+                cameraButtonText.textContent = lang.cameraButton;
+                captureButtonText.textContent = lang.captureButton;
+                switchCameraButtonText.textContent = lang.switchCameraButton;
+                
+                if (currentDisease) {
+                    updateDiseaseInfo(currentDisease);
+                }
+            }
+            
+            function setupEventListeners() {
+                uploadButton.addEventListener('click', () => {
+                    cameraContainer.style.display = 'none';
+                    uploadBox.style.display = 'flex';
+                    stopCamera();
+                });
+                
+                cameraButton.addEventListener('click', () => {
+                    uploadBox.style.display = 'none';
+                    cameraContainer.style.display = 'block';
+                    startCamera();
+                });
+                
+                uploadBox.addEventListener('click', () => fileInput.click());
+                
+                uploadBox.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    uploadBox.style.backgroundColor = '#e8f5e9';
+                    uploadBox.style.borderColor = '#2E7D32';
+                });
+                
+                uploadBox.addEventListener('dragleave', () => {
+                    uploadBox.style.backgroundColor = '#f0f9e8';
+                    uploadBox.style.borderColor = '#4CAF50';
+                });
+                
+                uploadBox.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    uploadBox.style.backgroundColor = '#f0f9e8';
+                    uploadBox.style.borderColor = '#4CAF50';
+                    
+                    if (e.dataTransfer.files.length) {
+                        handleFile(e.dataTransfer.files[0]);
+                    }
+                });
+                
+                fileInput.addEventListener('change', (e) => {
+                    if (e.target.files.length) {
+                        handleFile(e.target.files[0]);
+                    }
+                });
+                
+                detectButton.addEventListener('click', detectDisease);
+                listenButton.addEventListener('click', speakResults);
+                languageSelect.addEventListener('change', updateUIText);
+                switchCameraButton.addEventListener('click', switchCamera);
+                captureButton.addEventListener('click', capturePhoto);
+            }
+    
+            async function startCamera() {
+                try {
+                    if (stream) stopCamera();
+                    
+                    stream = await navigator.mediaDevices.getUserMedia({
+                        video: { 
+                            facingMode: facingMode,
+                            width: { ideal: 1920 },
+                            height: { ideal: 1080 }
+                        }
+                    });
+                    
+                    cameraFeed.srcObject = stream;
+                    await cameraFeed.play();
+                } catch (error) {
+                    console.error("Error accessing camera:", error);
+                    const lang = translations[currentLanguage] || translations.en;
+                    alert(lang.cameraError);
+                }
+            }
+    
+            function stopCamera() {
+                if (stream) {
+                    stream.getTracks().forEach(track => track.stop());
+                    stream = null;
+                }
+            }
+    
+            function switchCamera() {
+                facingMode = facingMode === "user" ? "environment" : "user";
+                startCamera();
+            }
+    
+            function capturePhoto() {
+                if (!stream) {
+                    const lang = translations[currentLanguage] || translations.en;
+                    alert(lang.noImageAlert);
+                    return;
+                }
+                
+                const canvas = document.createElement('canvas');
+                canvas.width = cameraFeed.videoWidth;
+                canvas.height = cameraFeed.videoHeight;
+                
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(cameraFeed, 0, 0, canvas.width, canvas.height);
+                
+                const imageDataUrl = canvas.toDataURL('image/jpeg');
+                uploadPreview.src = imageDataUrl;
+                uploadPreview.style.display = 'block';
+                
+                fetch(imageDataUrl)
+                    .then(res => res.blob())
+                    .then(blob => {
+                        uploadedFile = new File([blob], "camera_capture.jpg", { type: "image/jpeg" });
+                    });
+                
+                cameraContainer.style.display = 'none';
+                uploadBox.style.display = 'flex';
+                uploadIcon.style.display = 'none';
+                uploadInstruction.style.display = 'none';
+                
+                stopCamera();
+            }
+    
+            function handleFile(file) {
+                if (!file.type.match('image.*')) {
+                    const lang = translations[currentLanguage] || translations.en;
+                    alert(lang.imageError);
+                    return;
+                }
+                
+                uploadedFile = file;
+                
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    uploadPreview.src = e.target.result;
+                    uploadPreview.style.display = 'block';
+                    uploadIcon.style.display = 'none';
+                    uploadInstruction.style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+    
+            function detectDisease() {
+                if (!uploadedFile) {
+                    const lang = translations[currentLanguage] || translations.en;
+                    alert(lang.noImageAlert);
+                    return;
+                }
+                
+                loadingIndicator.style.display = 'block';
+                resultContainer.style.display = 'none';
+                
+                setTimeout(() => {
+                    loadingIndicator.style.display = 'none';
+                    analyzeImage();
+                    resultContainer.style.display = 'block';
+                }, 2000);
+            }
+    
+            function analyzeImage() {
+                // For demo purposes, we'll randomly select a disease
+                const diseases = Object.keys(diseaseDatabase);
+                const randomDisease = diseases[Math.floor(Math.random() * diseases.length)];
+                currentDisease = randomDisease;
+                
+                updateDiseaseInfo(randomDisease);
+            }
+    
+            function updateDiseaseInfo(diseaseKey) {
+                const disease = diseaseDatabase[diseaseKey];
+                const lang = currentLanguage;
+                
+                diseaseName.textContent = disease.name[lang] || disease.name.en;
+                confidenceScore.textContent = `${disease.confidence}%`;
+                diseaseDescription.textContent = disease.description[lang] || disease.description.en;
+                
+                treatmentList.innerHTML = '';
+                const treatments = disease.treatments[lang] || disease.treatments.en;
+                treatments.forEach(treatment => {
+                    const li = document.createElement('li');
+                    li.textContent = treatment;
+                    treatmentList.appendChild(li);
+                });
+            }
+    
+            function speakResults() {
+                if (!currentDisease) return;
+                
+                const lang = currentLanguage;
+                const disease = diseaseDatabase[currentDisease];
+                
+                const diseaseText = disease.name[lang] || disease.name.en;
+                const descriptionText = disease.description[lang] || disease.description.en;
+                const treatments = disease.treatments[lang] || disease.treatments.en;
+                const treatmentText = treatments.join('. ');
+                
+                const fullText = `${diseaseText}. ${descriptionText}. ${treatmentText}`;
+                
+                try {
+                    const utterance = new SpeechSynthesisUtterance(fullText);
+                    
+                    // Set language based on selection
+                    const langCodeMap = {
+                        en: 'en-US',
+                        hi: 'hi-IN',
+                        ta: 'ta-IN',
+                        te: 'te-IN',
+                        kn: 'kn-IN',
+                        ml: 'ml-IN',
+                        bn: 'bn-IN',
+                        mr: 'mr-IN',
+                        gu: 'gu-IN',
+                        pa: 'pa-IN'
+                    };
+                    
+                    utterance.lang = langCodeMap[lang] || 'en-US';
+                    
+                    // Try to find a voice for the selected language
+                    const voices = window.speechSynthesis.getVoices();
+                    const voice = voices.find(v => v.lang === utterance.lang);
+                    
+                    if (voice) {
+                        utterance.voice = voice;
+                    } else {
+                        console.warn(`No voice found for language ${lang}, using default`);
+                    }
+                    
+                    speechSynthesis.speak(utterance);
+                } catch (error) {
+                    console.error('Text-to-speech error:', error);
+                    const lang = translations[currentLanguage] || translations.en;
+                    alert(lang.noImageAlert);
+                }
+            }
+    
+            // Initialize speech synthesis voices
+            function initVoices() {
+                if (speechSynthesis.onvoiceschanged !== undefined) {
+                    speechSynthesis.onvoiceschanged = () => {
+                        console.log("Voices loaded");
+                    };
+                }
+            }
+    
+            // Initialize the app when the page loads
+            window.addEventListener('load', () => {
+                init();
+                initVoices();
+            });
+        </script>
+    </body>
+    </html>

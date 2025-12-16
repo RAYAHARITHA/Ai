@@ -1,0 +1,162 @@
+/* General Styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f8ff;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #90EE90;
+    text-align: center;
+    padding: 30px 0;
+}
+
+header h1 {
+    font-size: 3em;
+    color: #2e8b57;
+}
+
+header p {
+    font-size: 1.5em;
+    color: #2e8b57;
+}
+
+/* Explore Section */
+.explore-section {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.explore-section h2 {
+    font-size: 2em;
+    color: #2e8b57;
+    margin-bottom: 20px;
+}
+
+.feature-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.feature {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: all 0.3s ease-in-out;
+}
+
+.feature h3 {
+    font-size: 1.3em;
+    color: #2e8b57;
+    margin: 10px 0;
+}
+
+.feature p {
+    font-size: 1em;
+    color: #555555;
+}
+
+.feature-img {
+    width: 100%;
+    max-width: 100px;
+    height: auto;
+    margin-bottom: 15px;
+    border-radius: 10px;
+}
+
+.feature-btn {
+    padding: 10px 20px;
+    font-size: 1em;
+    background-color: #2e8b57;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.feature-btn:hover {
+    background-color: #4caf50;
+}
+
+.feature:hover {
+    background-color: #e0f7e0;
+    transform: translateY(-5px);
+    transition: all 0.3s;
+}
+
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 40px;
+    background-color: #90EE90;
+    padding: 10px;
+}
+
+.footer p {
+    font-size: 1em;
+    color: #2e8b57;
+}
+
+
+
+  /* Custom Chatbot Button */
+.feature-btn {
+    background-color: #4CAF50; /* Green */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.feature-btn:hover {
+    background-color: #45a049;
+}
+
+/* Custom Chatbot Button */
+.feature-btn {
+    background-color: #4CAF50; /* Green */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.feature-btn:hover {
+    background-color: #45a049;
+}
+
+/* Custom Botpress Chatbot Styles */
+#bp-web-widget {
+    bottom: 80px !important; /* Adjust the position */
+    right: 20px !important;
+    width: 350px !important; /* Adjust chatbot width */
+    height: 500px !important; /* Adjust chatbot height */
+    border-radius: 15px !important; /* Rounded corners */
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3); /* Soft shadow */
+}
+
+/* Chatbot Header Customization */
+#bp-web-widget iframe {
+    border-radius: 15px !important; /* Rounded frame */
+}
+
+/* Hide Default Chatbot Toggle Button */
+#bp-web-widget > div:first-child {
+    display: none !important;
+}

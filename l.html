@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeafDoc</title>
+    <link rel="stylesheet" href="styles1.css">
+</head>
+<body>
+    <header class="header">
+        <h1>LeafDoc</h1>
+        <p>Plant Diagnosis and Treatment</p>
+    </header>
+
+    <!-- Explore Section -->
+    <section class="explore-section">
+        <h2>Explore Plant Features</h2>
+        <div class="feature-buttons">
+            <!-- Plant Health -->
+            <div class="feature">
+                <img src="unnamed.webp" alt="Plant Health" class="feature-img">
+                <h3>Plant Health</h3>
+                <a href="dect.html">
+                    <button class="feature-btn">Check Plant Health</button>
+                </a>
+            </div>
+
+            <!-- Chatbot -->
+            <div class="feature">
+                <img src="robot-icon-chat-bot-sign-support-service-concept-chatbot-character-flat-style-robot-icon-chat-bot-sign-support-service-121644324.webp" alt="Chatbot" class="feature-img">
+                <h3>Chatbot</h3>
+                <a href="index.html">
+                <button class="feature-btn" id="chatbot-box">Start Chat</button>
+            </a>
+            </div>
+
+            <!-- Medicine -->
+            <div class="feature">
+                <img src="medinicine.jpg" alt="Medicine" class="feature-img">
+                <h3>Medicine</h3>
+                <a href="store.html">
+                <button class="feature-btn">Explore Medicine</button>
+                </a>
+            </div>
+
+            <!-- Cultivation Tips -->
+            <div class="feature">
+                <img src="360_F_189312232_A9ikcEA2hFRrNnceujJ4D8YWziJMm4Cn.jpg" alt="Cultivation Tips" class="feature-img">
+                <h3>Cultivation Tips</h3>
+                <a href="cultivation tips.html">
+                <button class="feature-btn">Get Tips</button>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot iframe (Hidden initially) -->
+    <section id="chatbot-container" style="display: none; text-align: center; margin-top: 20px;">
+        <h2>Chatbot</h2>
+        <iframe id="chatbot-frame" src="" style="width: 80%; height: 500px; border: 2px solid #28a745;"></iframe>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2025 LeafDoc - All Rights Reserved</p>
+    </footer>
+
+    <script>
+        document.getElementById("chatbot-box").addEventListener("click", function () {
+            var chatbotContainer = document.getElementById("chatbot-container");
+            var chatbotFrame = document.getElementById("chatbot-frame");
+            
+            chatbotFrame.src = "file:///E:/pdl1/index.html"; // Use absolute path for local testing
+            chatbotContainer.style.display = "block"; // Show chatbot section
+        });
+    </script>
+</body>
+</html>

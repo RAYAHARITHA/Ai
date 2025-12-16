@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesticide Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f0f0f0;
+        }
+        .header {
+            background-color: #66cc33;
+            padding: 15px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .search-bar {
+            display: flex;
+            background: white;
+            border-radius: 20px;
+            padding: 5px 10px;
+            align-items: center;
+            width: 70%;
+        }
+        .search-bar input {
+            border: none;
+            outline: none;
+            width: 100%;
+            padding: 5px;
+        }
+        .search-bar i {
+            color: grey;
+        }
+        .cart-icons {
+            display: flex;
+            gap: 15px;
+            color: white;
+            font-size: 20px;
+        }
+        .container {
+            padding: 20px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .product-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+        .product-details {
+            flex: 1;
+        }
+        .product-name {
+            font-weight: bold;
+        }
+        .product-price {
+            color: green;
+            font-weight: bold;
+        }
+        .rating {
+            color: orange;
+        }
+        .add-cart {
+            background: #66cc33;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .pagination button {
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            background: green;
+            color: white;
+            border: black;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <i class="fa fa-bars"></i>
+        <div class="search-bar">
+            <i class="fa fa-search"></i>
+            <input type="text" placeholder="Search pes...">
+        </div>
+        <div class="cart-icons">
+            <i class="fa fa-shopping-cart"></i>
+            <i class="fa fa-user"></i>
+        </div>
+    </div>
+    <div class="container">
+        <div class="product-card">
+            <img src="https://tse3.mm.bing.net/th?id=OIP.jA0B-VtYkgoSh882GTNepwAAAA&pid=Api&P=0&h=180">
+            <div class="product-details">
+                <div class="product-name">Potato beetle</div>
+                <div class="product-category">Bio-fertilizer</div>
+                <div class="product-price">Rs.200</div>
+                <div class="rating">⭐3.7</div>
+            </div>
+            <button class="add-cart">Add to Cart</button>
+        </div>
+        <div class="product-card">
+            <img src="https://tse2.mm.bing.net/th?id=OIP.p-6hAJp7YJPjeg2AoYxbggHaLM&pid=Api&P=0&h=180">
+            <div class="product-details">
+                <div class="product-name">Pyrethrin</div>
+                <div class="product-category">Bio fertilizer</div>
+                <div class="product-price">Rs.500</div>
+                <div class="rating">⭐ 4.6</div>
+            </div>
+            <button class="add-cart">Add to Cart</button>
+        </div>
+        <div class="product-card">
+            <img src="https://m.media-amazon.com/images/I/71MnV51pikL.SL1500.jpg">
+            <div class="product-details">
+                <div class="product-name">Mango</div>
+                <div class="product-category">Organic pesticide</div>
+                <div class="product-price">Rs. 300</div>
+                <div class="rating">⭐ 4.4</div>
+            </div>
+            <button class="add-cart">Add to Cart</button>
+        </div>
+        <div class="product-card">
+            <img src="https://5.imimg.com/data5/NU/OJ/QV/SELLER-16389529/leaf-miners-biopesticides-1000x1000.jpg">
+            <div class="product-details">
+                <div class="product-name">Jhakkas</div>
+                <div class="product-category"><span style="background: lightgrey; padding: 2px 5px; border-radius: 5px;">Bio Fertilizer</span></div>
+                <div class="product-price">Rs.400</div>
+                <div class="rating">⭐ 4.0</div>
+            </div>
+            <button class="add-cart">Add to Cart</button>
+        </div>
+        <div class="product-card">
+            <img src="https://5.imimg.com/data5/ANDROID/Default/2022/7/MD/JY/ZC/51404726/product-jpeg-1000x1000.jpg">
+            <div class="product-details">
+                <div class="product-name">Racer</div>
+                <div class="product-category">Bio Fertilizer</div>
+                <div class="product-price">Rs.350</div>
+                <div class="rating">⭐ 4.3</div>
+            </div>
+            <button class="add-cart">Add to Cart</button>
+        </div>
+         <div id="product-list"></div>
+    <div class="pagination">
+        <button id="next-btn">Next →</button>
+    </div>
+       
+             
+    </div>
+</body>
+</html>

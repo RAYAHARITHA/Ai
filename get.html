@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeafDoc - Get Started</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Left side with background image */
+        .left-side {
+            flex: 1;
+            background: url('https://singota.com/wp-content/uploads/2024/11/sustainability-pic-4.PNG') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Quote styling */
+        .quote {
+            position: absolute;
+            text-align: center;
+            width: 80%;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Right side with content */
+        .right-side {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f9f9f9;
+        }
+
+        .content {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2d6a4f;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 12px 24px;
+            font-size: 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #218838;
+        }
+
+        .signin {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .signin a {
+            color: #28a745;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .signin a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Left Side with Background Image and Quote -->
+    <div class="left-side">
+        <div class="quote">"Let your roots grow deep, and your dreams reach high."</div>
+    </div>
+
+    <!-- Right Side with Content -->
+    <div class="right-side">
+        <div class="content">
+            <h1>LeafDoc</h1>
+            <p>Grow Your World with Our Plants!</p>
+            <a href="#" class="btn">Get Started</a>
+            <div class="signin">
+                Already a member? <a href="#">Sign In</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
